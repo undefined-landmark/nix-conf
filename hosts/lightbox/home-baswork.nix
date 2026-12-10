@@ -7,7 +7,6 @@
   myHome = {
     enable = true;
     user = "baswork";
-    bas.enable = true;
     sops.enable = true;
     general.enable = true;
     pkgs-cli.enable = true;

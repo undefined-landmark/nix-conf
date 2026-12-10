@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  pkgsUnstable,
   ...
 }:
 let
@@ -30,6 +31,7 @@ in
       pkgs.smartmontools
       pkgs.unzip
       pkgs.zip
+      pkgsUnstable.claude-code
     ];
 
     programs.ssh = {
