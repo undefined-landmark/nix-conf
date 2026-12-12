@@ -31,12 +31,12 @@ in
       pkgs.ncspot
       pkgs.omnissa-horizon-client
       pkgs.picard
-      pkgsUnstable.proton-vpn
+      pkgs.proton-vpn
       pkgs.signal-desktop
       pkgs.slack
       pkgs.spotify
       pkgs.stretchly
-      pkgsUnstable.zoom-us
+      pkgs.zoom-us
     ];
 
     programs = {
