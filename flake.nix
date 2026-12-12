@@ -2,7 +2,7 @@
   description = "Nixos config flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     my-secrets = {
@@ -11,14 +11,14 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixvim.url = "github:nix-community/nixvim/nixos-26.05";
+    nixvim.url = "github:nix-community/nixvim/nixos-26.11";
 
     stylix = {
-      url = "github:danth/stylix/release-26.05";
+      url = "github:danth/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
