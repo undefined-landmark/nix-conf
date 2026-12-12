@@ -26,7 +26,7 @@ in
       pkgs.gimp3
       pkgs.halloy
       pkgs.kdePackages.kcalc
-      pkgs.libreoffice-qt6-fresh
+      pkgs.libreoffice-qt
       pkgs.mariadb
       pkgs.ncspot
       pkgs.omnissa-horizon-client
