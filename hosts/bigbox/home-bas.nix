@@ -26,7 +26,11 @@
     full = true;
   };
 
-  home.packages = [ pkgs.retroarch-free ];
+  home.packages = [
+    (pkgs.retroarch.withCores (cores: [
+      cores.swanstation
+    ]))
+  ];
 
   programs.lutris = {
     enable = true;
