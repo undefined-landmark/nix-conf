@@ -9,6 +9,7 @@ let
 in
 {
   imports = [
+    ./networkd.nix
     ./postgresqlBackup.nix
     ./remote-unlock.nix
     ./ssh.nix
