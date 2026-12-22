@@ -29,12 +29,12 @@ in
       description = "Get and set NAT-PMP port for qBittorrent";
       after = [
         "network.target"
+        "network-online.target"
         "qbittorrent.service"
-        "wg-quick-protonfw.service"
       ];
       requires = [
         "qbittorrent.service"
-        "wg-quick-protonfw.service"
+        "network-online.target"
       ];
       wantedBy = [ "multi-user.target" ];
 

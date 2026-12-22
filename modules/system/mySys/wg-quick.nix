@@ -13,10 +13,6 @@ let
       lightbox-wg-west = { };
       lightbox-wg-proton = { };
     };
-    ecobox = {
-      ecobox-wg-protonfw = { };
-      ecobox-wg-east = { };
-    };
     bigbox = {
       bigbox-wg-east = { };
       bigbox-wg-proton = { };
@@ -35,16 +31,6 @@ let
       };
       proton = {
         configFile = sopsCfg.lightbox-wg-proton.path;
-        autostart = true;
-      };
-    };
-    ecobox = {
-      protonfw = {
-        configFile = sopsCfg.ecobox-wg-protonfw.path;
-        autostart = true;
-      };
-      east = {
-        configFile = sopsCfg.ecobox-wg-east.path;
         autostart = true;
       };
     };
@@ -76,20 +62,5 @@ in
   config = lib.mkIf cfg.enable {
     sops.secrets = lib.getAttr cfg.hostname wgSecrets;
     networking.wg-quick.interfaces = lib.getAttr cfg.hostname wgInterfaces;
-
-    networking.firewall.interfaces.protonfw = lib.mkIf (cfg.hostname == "ecobox") {
-      allowedUDPPortRanges = [
-        {
-          from = 32768;
-          to = 65535;
-        }
-      ];
-      allowedTCPPortRanges = [
-        {
-          from = 32768;
-          to = 65535;
-        }
-      ];
-    };
   };
 }

@@ -43,10 +43,6 @@
         enable = true;
         hostname = config.networking.hostName;
       };
-      wg-quick = {
-        enable = true;
-        hostname = config.networking.hostName;
-      };
     };
 
     myServer = {
@@ -54,6 +50,7 @@
       ssh.enable = true;
       postgresqlBackup.enable = true;
       remote-unlock.enable = true;
+      networkd.enable = true;
     };
 
     myServices = {

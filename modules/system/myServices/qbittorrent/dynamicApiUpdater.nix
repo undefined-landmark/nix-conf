@@ -30,9 +30,9 @@ in
       description = "Dynamic API IP updater";
       after = [
         "network.target"
-        "wg-quick-protonfw.service"
+        "network-online.target"
       ];
-      requires = [ "wg-quick-protonfw.service" ];
+      requires = [ "network-online.target" ];
       wantedBy = [ "multi-user.target" ];
 
       unitConfig = {
