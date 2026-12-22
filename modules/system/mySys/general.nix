@@ -20,8 +20,6 @@ in
     ];
     nixpkgs.config.allowUnfree = true;
 
-    networking.networkmanager.enable = true;
-
     time.timeZone = "Europe/Amsterdam";
     i18n = {
       defaultLocale = "en_US.UTF-8";
@@ -42,7 +40,6 @@ in
       isNormalUser = true;
       description = "bas";
       extraGroups = [
-        "networkmanager"
         "wheel"
       ];
     };
