@@ -116,20 +116,25 @@ in
       };
     };
 
-    # Proton VPN allows port forwarding on a random port within a certain range
-    networking.firewall.interfaces.protonfw = {
-      allowedUDPPortRanges = [
-        {
-          from = 32768;
-          to = 65535;
-        }
-      ];
-      allowedTCPPortRanges = [
-        {
-          from = 32768;
-          to = 65535;
-        }
-      ];
+    networking = {
+      hostName = "ecobox";
+      hostId = "5b8660bf";
+      # Proton VPN allows port forwarding on a random port within a certain
+      # range
+      firewall.interfaces.protonfw = {
+        allowedUDPPortRanges = [
+          {
+            from = 32768;
+            to = 65535;
+          }
+        ];
+        allowedTCPPortRanges = [
+          {
+            from = 32768;
+            to = 65535;
+          }
+        ];
+      };
     };
   };
 }

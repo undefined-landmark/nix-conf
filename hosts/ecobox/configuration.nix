@@ -7,21 +7,17 @@
 {
   imports = [
     inputs.home-manager.nixosModules.default
+    ../../modules/system
+    ./extra-hardware-configuration.nix
     ./hardware-configuration.nix
     ./networking.nix
-    ./extra-hardware-configuration.nix
-    ../../modules/system
   ];
 
   config = {
-    networking.hostName = "ecobox";
-    networking.hostId = "5b8660bf";
-
-    boot.supportedFilesystems = [ "zfs" ];
-    boot.zfs.forceImportRoot = false;
-
-    services.zfs.autoScrub.enable = true;
-    services.udisks2.enable = true;
+    services = {
+      zfs.autoScrub.enable = true;
+      udisks2.enable = true;
+    };
 
     home-manager = {
       extraSpecialArgs = { inherit inputs pkgsUnstable; };
