@@ -22,6 +22,9 @@ in
       wg-east_pre-shared-key = secretPermissions;
     };
 
+    # Default is true, which can conflict with networkd
+    networking.useDHCP = false;
+
     systemd.network = {
       enable = true;
       networks = {
