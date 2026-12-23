@@ -60,10 +60,7 @@
       enable = true;
       hostname = config.networking.hostName;
     };
-  };
-
-  myDE = {
-    enable = true;
     kde.enable = true;
+    samba-mounts.enable = true;
   };
 }

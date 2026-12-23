@@ -5,9 +5,13 @@
   ...
 }:
 let
-  cfg = config.myDE;
+  cfg = config.mySys.samba-mounts;
 in
 {
+  options.mySys.samba-mounts = {
+    enable = lib.mkEnableOption "Setup samba-mounts";
+  };
+
   config = lib.mkIf cfg.enable {
     sops.secrets = {
       ecobox-smb_bas-creds = { };

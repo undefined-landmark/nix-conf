@@ -41,10 +41,7 @@
       hostname = config.networking.hostName;
     };
     stylix.enable = true;
-  };
-
-  myDE = {
-    enable = true;
     kde.enable = true;
+    samba-mounts.enable = true;
   };
 }

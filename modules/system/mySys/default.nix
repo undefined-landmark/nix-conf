@@ -11,9 +11,11 @@ in
   imports = [
     ./bootloader-swap.nix
     ./general.nix
+    ./kde.nix
     ./nvidia.nix
     ./openvpn.nix
     ./restic.nix
+    ./samba-mounts.nix
     ./sops.nix
     ./stylix.nix
     ./virtualisation.nix

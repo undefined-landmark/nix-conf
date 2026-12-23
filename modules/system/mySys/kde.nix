@@ -4,10 +4,10 @@
   ...
 }:
 let
-  cfg = config.myDE.kde;
+  cfg = config.mySys.kde;
 in
 {
-  options.myDE.kde = {
+  options.mySys.kde = {
     enable = lib.mkEnableOption "Setup kde";
   };
 
