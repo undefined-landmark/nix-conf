@@ -7,14 +7,19 @@ let
   cfg = config.myServer.networkd;
   wgFwMark = 34952;
   wgTable = 1000;
+  secretPermissions = {
+    owner = "systemd-network";
+    group = "systemd-network";
+  };
 in
 {
   options.myServer.networkd.enable = lib.mkEnableOption "Setup networkd";
 
   config = lib.mkIf cfg.enable {
-    sops.secrets.wg-protonfw_priv-key = {
-      owner = "systemd-network";
-      group = "systemd-network";
+    sops.secrets = {
+      wg-protonfw_priv-key = secretPermissions;
+      wg-east_priv-key = secretPermissions;
+      wg-east_pre-shared-key = secretPermissions;
     };
 
     systemd.network = {
@@ -26,7 +31,6 @@ in
           networkConfig.DHCP = "yes";
           linkConfig.RequiredForOnline = "routable";
         };
-        # Proton WG VPN network
         "50-protonfw" = {
           matchConfig.Name = "protonfw";
           networkConfig = {
@@ -54,10 +58,21 @@ in
               To = "192.168.2.0/24";
               Priority = 9;
             }
+            {
+              To = "192.168.50.0/24";
+              Priority = 9;
+            }
           ];
         };
+        # Matching netdev settings make it so that routes are automatically
+        # created for allowed ip's
+        "50-east" = {
+          matchConfig.Name = "east";
+          networkConfig = {
+            Address = [ "10.13.13.3/32" ];
+          };
+        };
       };
-      # Proton WG VPN with forwarding
       netdevs = {
         "99-protonfw" = {
           netdevConfig = {
@@ -79,6 +94,26 @@ in
               ];
               Endpoint = "${config.my-secrets.private.vars.protonVpnEndpointIp}:51820";
               RouteTable = wgTable;
+            }
+          ];
+        };
+        "99-east" = {
+          netdevConfig = {
+            Name = "east";
+            Kind = "wireguard";
+            Description = "WireGuard tunnel to east location";
+          };
+          wireguardConfig = {
+            ListenPort = 51903;
+            PrivateKeyFile = config.sops.secrets.wg-east_priv-key.path;
+            RouteTable = "main";
+          };
+          wireguardPeers = [
+            {
+              PublicKey = config.my-secrets.private.vars.eastVpnPublicKey;
+              PresharedKeyFile = config.sops.secrets.wg-east_pre-shared-key.path;
+              AllowedIPs = [ "192.168.50.0/24" ];
+              Endpoint = "${config.my-secrets.private.vars.eastVpnEndpoint}:51820";
             }
           ];
         };
