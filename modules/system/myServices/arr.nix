@@ -11,8 +11,10 @@ in
   options.myServices.arr.enable = lib.mkEnableOption "Arr setup";
 
   config = lib.mkIf cfg.enable {
-    sops.secrets.radarr-api_key = { };
-    sops.secrets.sonarr-api_key = { };
+    sops.secrets = {
+      radarr-api_key = { };
+      sonarr-api_key = { };
+    };
 
     services = {
       prowlarr.enable = true;
@@ -31,10 +33,11 @@ in
           sonarr = config.my-secrets.private.vars.sonarrConfig;
         };
       };
+      seerr.enable = true;
     };
 
     myServices.traefik.params =
-      builtins.map
+      (map
         (name: {
           subdomain = "${name}";
           port = toString config.services."${name}".settings.server.port;
@@ -43,6 +46,13 @@ in
           "prowlarr"
           "sonarr"
           "radarr"
-        ];
+        ]
+      )
+      ++ [
+        {
+          subdomain = "seerr";
+          port = toString config.services.seerr.port;
+        }
+      ];
   };
 }
