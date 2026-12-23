@@ -8,6 +8,7 @@
   imports = [
     inputs.home-manager.nixosModules.default
     ./hardware-configuration.nix
+    ./networking.nix
     ./extra-hardware-configuration.nix
     ../../modules/system
   ];
@@ -50,7 +51,6 @@
       ssh.enable = true;
       postgresqlBackup.enable = true;
       remote-unlock.enable = true;
-      networkd.enable = true;
     };
 
     myServices = {

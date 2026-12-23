@@ -1,10 +1,5 @@
-{
-  lib,
-  config,
-  ...
-}:
+{ config, ... }:
 let
-  cfg = config.myServer.networkd;
   wgFwMark = 34952;
   wgTable = 1000;
   secretPermissions = {
@@ -13,9 +8,7 @@ let
   };
 in
 {
-  options.myServer.networkd.enable = lib.mkEnableOption "Setup networkd";
-
-  config = lib.mkIf cfg.enable {
+  config = {
     sops.secrets = {
       wg-protonfw_priv-key = secretPermissions;
       wg-east_priv-key = secretPermissions;
