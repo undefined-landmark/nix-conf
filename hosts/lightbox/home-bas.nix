@@ -11,8 +11,10 @@
     bas.enable = true;
     sops.enable = true;
     general.enable = true;
-    pkgs-cli.enable = true;
-    pkgs-cli-workstation.enable = true;
+    pkgs-cli = {
+      enable = true;
+      workstation.enable = true;
+    };
     pkgs-gui.enable = true;
   };
 
