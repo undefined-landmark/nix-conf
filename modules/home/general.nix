@@ -15,11 +15,13 @@ in
 
   config = lib.mkIf cfg.enable {
     programs.home-manager.enable = true;
-    home.stateVersion = "25.05";
-    home.username = username;
-    home.homeDirectory = "/home/${username}";
-
     nixpkgs.config.allowUnfree = true;
+
+    home = {
+      stateVersion = "25.05";
+      username = username;
+      homeDirectory = "/home/${username}";
+    };
 
     programs.bash = {
       enable = true;

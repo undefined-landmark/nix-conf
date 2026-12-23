@@ -22,25 +22,7 @@ in
             "${ffExtBaseUrl}/woordenboek-nederlands/latest.xpi"
           ];
         };
-        Homepage = {
-          URL = "https://archlinux.org/";
-        };
-        ManagedBookmarks = [
-          { toplevel_name = "managed"; }
-          {
-            name = "test";
-            children = [
-              {
-                name = "Qwerty";
-                url = "https://qwerty.kaiyi.cool/";
-              }
-              {
-                name = "Monkeytype";
-                url = "https://monkeytype.com/";
-              }
-            ];
-          }
-        ];
+        Homepage.URL = "https://nixos.org/blog/";
         EnableTrackingProtection = {
           Value = true;
           Locked = false;
